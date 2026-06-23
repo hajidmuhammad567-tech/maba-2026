@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Kitab: Hadits Pendidikan Akhlak dan Sosial</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.25;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f9;
+            color: #333333;
+        }
+        header {
+            background-color: #0d47a1;
+            color: #ffffff;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        nav {
+            display: flex;
+            gap: 10px;
+        }
+        .nav-link {
+            background-color: #1565c0;
+            color: #ffffff;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        .nav-link:hover {
+            background-color: #1e88e5;
+        }
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        .dropbtn {
+            background-color: #1565c0;
+            color: #ffffff;
+            padding: 10px 15px;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+            font-family: Arial, sans-serif;
+        }
+        .dropdown:hover .dropbtn {
+            background-color: #1e88e5;
+        }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #ffffff;
+            min-width: 250px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 4px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .dropdown-content a {
+            color: #333333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-size: 14px;
+            border-bottom: 1px solid #eeeeee;
+        }
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+            color: #0d47a1;
+        }
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            background: #ffffff;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-radius: 8px;
+        }
+        .cover-box {
+            text-align: center;
+            border: 4px double #c9a054;
+            padding: 50px 20px;
+            background-color: #fafbfc;
+            margin-bottom: 40px;
+        }
+        .cover-box h1 {
+            color: #0f4c3a;
+            font-size: 2.5rem;
+            margin: 0 0 10px 0;
+        }
+        .cover-box h2 {
+            color: #1b5e20;
+            font-size: 1.8rem;
+            margin: 20px 0;
+        }
+        .arabic {
+            font-family: 'Traditional Arabic', 'Amiri', serif;
+            font-size: 1.8rem;
+            text-align: right;
+            direction: rtl;
+            margin: 20px 0;
+            line-height: 2;
+            color: #111111;
+            padding-right: 20px;
+        }
+        .artinya {
+            font-style: italic;
+            color: #444444;
+            margin-left: 20px;
+            border-left: 3px solid #1565c0;
+            padding-left: 15px;
+        }
+        .hadits-section {
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 1px dashed #dddddd;
+        }
+        h2.section-title {
+            color: #0d47a1;
+            border-bottom: 2px solid #0d47a1;
+            padding-bottom: 5px;
+            margin-top: 40px;
+        }
+        h3.sub-title {
+            color: #1b5e20;
+            margin-top: 30px;
+        }
+        ul, ol {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .profile-card {
+            background-color: #f9fbfd;
+            border-left: 4px solid #0d47a1;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+    </style>
+    <script>
+        function showSection(sectionId) {
+            const sections = ['cover-page', 'muqaddimah-page', 'bab1-page', 'bab2-page', 'daftar-pustaka-page', 'tentang-penulis-page'];
+            sections.forEach(id => {
+                document.getElementById(id).style.display = 'none';
+            });
+            
+            let baseId = sectionId.split('#')[0];
+            let element = document.getElementById(baseId);
+            if (element) {
+                element.style.display = 'block';
+                
+                if (sectionId.includes('#')) {
+                    let anchorId = sectionId.split('#')[1];
+                    setTimeout(() => {
+                        let anchorElement = document.getElementById(anchorId);
+                        if (anchorElement) {
+                            anchorElement.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }, 100);
+                } else {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+
+<header>
+    <div class="logo">E-Kitab Hadits</div>
+    <nav>
+        <a href="javascript:void(0)" onclick="showSection('cover-page')" class="nav-link">Homepage</a>
+        <a href="javascript:void(0)" onclick="showSection('muqaddimah-page')" class="nav-link">Muqaddimah</a>
+        
+        <!-- Dropdown BAB I -->
+        <div class="dropdown">
+            <button class="dropbtn">BAB I: Pendidikan Akhlak ▾</button>
+            <div class="dropdown-content">
+                <a href="javascript:void(0)" onclick="showSection('bab1-page#keutamaan')">Keutamaan Akhlak Mulia</a>
+                <a href="javascript:void(0)" onclick="showSection('bab1-page#misi')">Misi Kenabian</a>
+                <a href="javascript:void(0)" onclick="showSection('bab1-page#berkata-baik')">Berkata Baik atau Diam</a>
+                <a href="javascript:void(0)" onclick="showSection('bab1-page#kejujuran')">Kejujuran</a>
+                <a href="javascript:void(0)" onclick="showSection('bab1-page#amanah')">Amanah</a>
+                <a href="javascript:void(0)" onclick="showSection('bab1-page#malu')">Sifat Malu</a>
+                <a href="javascript:void(0)" onclick="showSection('bab1-page#kasih-sayang')">Kasih Sayang</a>
+                <a href="javascript:void(0)" onclick="showSection('bab1-page#tidak-marah')">Tidak Marah</a>
+                <a href="javascript:void(0)" onclick="showSection('bab1-page#tawadhu')">Tawadhu'</a>
+                <a href="javascript:void(0)" onclick="showSection('bab1-page#kebersihan-hati')">Menjaga Kebersihan Hati</a>
+            </div>
+        </div>
+
+        <!-- Dropdown BAB II -->
+        <div class="dropdown">
+            <button class="dropbtn">BAB II: Pendidikan Sosial ▾</button>
+            <div class="dropdown-content">
+                <a href="javascript:void(0)" onclick="showSection('bab2-page#persaudaraan')">Persaudaraan Sesama Muslim</a>
+                <a href="javascript:void(0)" onclick="showSection('bab2-page#tolong-menolong')">Tolong-Menolong</a>
+                <a href="javascript:void(0)" onclick="showSection('bab2-page#silaturahmi')">Menjaga Silaturahmi</a>
+                <a href="javascript:void(0)" onclick="showSection('bab2-page#tetangga')">Menghormati Tetangga</a>
+                <a href="javascript:void(0)" onclick="showSection('bab2-page#manfaat')">Memberi Manfaat</a>
+                <a href="javascript:void(0)" onclick="showSection('bab2-page#menyakiti')">Larangan Menyakiti Sesama</a>
+                <a href="javascript:void(0)" onclick="showSection('bab2-page#salam')">Menebarkan Salam</a>
+                <a href="javascript:void(0)" onclick="showSection('bab2-page#kesulitan')">Menghilangkan Kesulitan</a>
+                <a href="javascript:void(0)" onclick="showSection('bab2-page#hasad')">Larangan Hasad</a>
+                <a href="javascript:void(0)" onclick="showSection('bab2-page#mencintai')">Mencintai Sesama Muslim</a>
+            </div>
+        </div>
+
+        <a href="javascript:void(0)" onclick="showSection('daftar-pustaka-page')" class="nav-link">Daftar Pustaka</a>
+        <a href="javascript:void(0)" onclick="showSection('tentang-penulis-page')" class="nav-link">Penulis</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <!-- HOMEPAGE / COVER -->
+    <div id="cover-page">
+        <div class="cover-box">
+            <h1>KITAB HADITS TEMATIK</h1>
+            <h2>PENDIDIKAN AKHLAK & PENDIDIKAN SOSIAL</h2>
+            <p style="font-size: 1.1rem; color: #555555;">Himpunan Teks Hadits dan Terjemahan Terpilih</p>
+            <p style="margin-top: 50px; font-weight: bold; color: #0d47a1;">Oleh: Nurhasanah</p>
+        </div>
+    </div>
+
+    <!-- MUQADDIMAH -->
+    <div id="muqaddimah-page" style="display:none;">
+        <h2 class="section-title">Muqaddimah</h2>
+        <div class="arabic">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+        <p>Segala puji bagi Allah Swt. yang telah mengutus Nabi Muhammad ﷺ sebagai teladan terbaik dalam pembinaan akhlak dan kehidupan sosial. Shalawat dan salam semoga senantiasa tercurah kepada beliau, keluarga, sahabat, dan seluruh pengikutnya hingga hari kiamat.</p>
+        <p>Kitab kecil ini menghimpun beberapa hadis Nabi ﷺ tentang pendidikan akhlak dan pendidikan sosial. Penyusunan kitab ini mengikuti gaya kitab hadis tematik seperti Bulughul Maram, yaitu hanya memuat teks hadis dan terjemahannya tanpa penjelasan.</p>
+    </div>
+
+    <!-- BAB I -->
+    <div id="bab1-page" style="display:none;">
+        <h2 class="section-title">BAB I: PENDIDIKAN AKHLAK</h2>
+        
+        <div class="hadits-section" id="keutamaan">
+            <h3 class="sub-title">Keutamaan Akhlak Mulia</h3>
+            <p>عَنْ أَبِي الدَّرْدَاءِ رضي الله عنه قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ</p>
+            <div class="arabic">«مَا مِنْ شَيْءٍ أَثْقَلُ فِي مِيزَانِ الْمُؤْمِنِ يَوْمَ الْقِيَامَةِ مِنْ حُسْنِ الْخُلُقِ»</div>
+            <p class="artinya"><strong>Artinya:</strong> "Tidak ada sesuatu yang lebih berat dalam timbangan seorang mukmin pada hari kiamat daripada akhlak yang baik." (HR. Abu Dawud dan Tirmidzi)</p>
+        </div>
+
+        <div class="hadits-section" id="misi">
+            <h3 class="sub-title">Misi Kenabian untuk Menyempurnakan Akhlak</h3>
+            <p>عَنْ أَبِي هُرَيْرَةَ رضي الله عنه أَنَّ رَسُولُ اللَّهِ ﷺ قَالَ:</p>
+            <div class="arabic">«إِنَّمَا بُعِثْتُ Lِأُتَمِّمَ صَالِحَ الْأَخْلَاقِ»</div>
+            <p class="artinya"><strong>Artinya:</strong> "Sesungguhnya aku diutus untuk menyempurnakan akhlak yang mulia." (HR. Ahmad)</p>
+        </div>
+
+        <div class="hadits-section" id="berkata-baik">
+            <h3 class="sub-title">Berkata Baik atau Diam</h3>
+            <p>عَنْ أَبِي هُرَيْرَةَ رضي الله عنه قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ</p>
+            <div class="arabic">«مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ»</div>
+            <p class="artinya"><strong>Artinya:</strong> "Barang siapa beriman kepada Allah dan hari akhir, hendaklah ia berkata baik atau diam." (HR. Bukhari dan Muslim)</p>
+        </div>
+
+        <div class="hadits-section" id="kejujuran">
+            <h3 class="sub-title">Kejujuran</h3>
+            <p>عَنْ عَبْدِ اللَّهِ بْنِ مَسْعُودٍ رضي الله عنه قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ</p>
+            <div class="arabic">«عَلَيْكُمْ بِالصِّدْقِ، فَإِنَّ الصِّDْقَ يَهْدِي إِلَى الْبِرِّ»</div>
+            <p class="artinya"><strong>Artinya:</strong> "Hendaklah kalian berlaku jujur, karena kejujuran membawa kepada kebaikan." (HR. Bukhari dan Muslim)</p>
+        </div>
+
+        <div class="hadits-section" id="amanah">
+            <h3 class="sub-title">Amanah</h3>
+            <p>عَنْ أَبِي هُرَيْرَةَ رضي الله عنه أَنَّ رَسُولُ اللَّهِ ﷺ قَالَ</p>
+            <div class="arabic">«أَدِّ الْأَمَانَةَ إِلَى مَنِ ائْتَمَنَكَ»</div>
+            <p class="artinya"><strong>Artinya:</strong> "Tunaikanlah amanah kepada orang yang mempercayakan amanah kepadamu." (HR. Abu Dawud dan Tirmidzi)</p>
+        </div>
+
+        <div class="hadits-section" id="malu">
+            <h3 class="sub-title">Sifat Malu</h3>
+            <p>عَنْ عِمْرَانَ بْنِ hُصَيْنٍ رضي الله عنه قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ:</p>
+            <div class="arabic">«الْحَيَاءُ لَا يَأْتِي إِلَّا بِخَيْرٍ»</div>
+            <p class="artinya"><strong>Artinya:</strong> "Rasa malu tidak mendatangkan kecuali kebaikan." (HR. Bukhari dan Muslim)</p>
+        </div>
+
+        <div class="hadits-section" id="kasih-sayang">
+            <h3 class="sub-title">Kasih Sayang</h3>
+            <p>عَنْ عَبْدِ اللَّهِ بْنِ عَمْرٍو رضي الله عنهما قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ</p>
+            <div class="arabic">«الرَّاحِمُونَ يَرْحَمُهُمُ الرَّحْمَنُ»</div>
+            <p class="artinya"><strong>Artinya:</strong> "Orang-orang yang penyayang akan disayangi oleh Allah Yang Maha Pengasih." (HR. Abu Dawud dan Tirmidzi)</p>
+        </div>
+
+        <div class="hadits-section" id="tidak-marah">
+            <h3 class="sub-title">Tidak Marah</h3>
+            <p>عَنْ أَبِي هُرَيْرَةَ رضي الله عنه أَنَّ رَجُلًا قَالَ لِلنَّبِيِّ ﷺ: أَوْصِنِي، قَالَ:</p>
+            <div class="arabic">«لَا تَغْضَبْ»</div>
+            <p class="artinya"><strong>Artinya:</strong> Seorang laki-laki berkata kepada Nabi ﷺ, "Berilah aku nasihat." Beliau bersabda: "Jangan marah." (HR. Bukhari)</p>
+        </div>
+
+        <div class="hadits-section" id="tawadhu">
+            <h3 class="sub-title">Tawadhu'</h3>
+            <p>عَنْ عِيَاضِ بْنِ حِمَارٍ رضي الله عنه قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ</p>
+            <div class="arabic">«إِنَّ اللَّهَ أَوْحَى إِلَيَّ أَنْ تَوَاضَعُوا»</div>
+            <p class="artinya"><strong>Artinya:</strong> "Sesungguhnya Allah mewahyukan kepadaku agar kalian bersikap rendah hati." (HR. Muslim)</p>
+        </div>
+
+        <div class="hadits-section" id="kebersihan-hati">
+            <h3 class="sub-title">Menjaga Kebersihan Hati</h3>
+            <p>عَنْ أَنَسٍ رضي الله عنه قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ</p>
+            <div class="arabic">«لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ Lِأَخِيهِ مَا يُحِبُّ Lِنَفْسِهِ»</div>
+            <p class="artinya"><strong>Artinya:</strong> "Tidak sempurna iman salah seorang di antara kalian sampai ia mencintai saudaranya sebagaimana ia mencintai dirinya sendiri." (HR. Bukhari dan Muslim)</p>
+        </div>
+    </div>
+
+    <!-- BAB II -->
+    <div id="bab2-page" style="display:none;">
+        <h2 class="section-title">BAB II: PENDIDIKAN SOSIAL</h2>
+        
+        <div class="hadits-section" id="persaudaraan">
+            <h3 class="sub-title">Persaudaraan Sesama Muslim</h3>
+            <p>عَنْ أَبِي هُرَيْرَةَ رضي الله عنه قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ</p>
+            <div class="arabic">«الْمُسْلِمُ أَخُو الْمُسْلِمِ»</div>
+            <p class="artinya"><strong>Artinya:</strong> "Seorang muslim adalah saudara bagi muslim lainnya." (HR. Bukhari dan Muslim)</p>
+        </div>
+
+        <div class="hadits-section" id="tolong-menolong">
+            <h3 class="sub-title">Tolong-Menolong</h3>
+            <p>عَنْ أَبِي هُرَيْرَةَ رضي الله عنه قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ</p>
+            <div class="arabic">«وَاللَّهُ فِي عَوْنِ الْعَبْدِ مَا كَانَ الْعَبْدُ فِي عَوْنِ أَخِيهِ»</div>
+            <p class="artinya"><strong>Artinya:</strong> "Allah akan menolong seorang hamba selama ia menolong saudaranya." (HR. Muslim)</p>
+        </div>
+
+        <div class="hadits-section" id="silaturahmi">
+            <h3 class="sub-title">Menjaga Silaturahmi</h3>
+            <p>عَنْ أَنَسِ بْنِ مَالِكٍ رضي الله عنه قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ</p>
+            <div class="arabic">«مَنْ أَحَبَّ أَنْ يُبْسَطَ لَهُ فِي رِزْقِهِ وَيُنْسَأَ لَهُ فِي أَثَرِهِ فَلْيَصِلْ رَحِمَهُ»</div>
+            <p class="artinya"><strong>Artinya:</strong> "Barang siapa ingin dilapangkan rezekinya dan dipanjangkan umurnya, maka hendaklah ia menyambung silaturahmi." (HR. Bukhari dan Muslim)</p>
+        </div>
+
+        <div class="hadits-section" id="tetangga">
+            <h3 class="sub-title">Menghormati Tetangga</h3>
+            <p>عَنْ أَبِي هُرَيْرَةَ رضي الله عنه قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ</p>
+            <div class="arabic">«مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ جَارَهُ»</div>
+            <p class="artinya"><strong>Artinya:</strong> "Barang siapa beriman kepada Allah dan hari akhir, hendaklah ia memuliakan tetangganya." (HR. Bukhari dan Muslim)</p>
+        </div>
+
+        <div class="hadits-section" id="manfaat">
+            <h3 class="sub-title">Memberi Manfaat kepada Orang Lain</h3>
+            <p>عَنْ جَابِرٍ رضي الله عنه قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ</p>
+            <div class="arabic">«خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ»</div>
+            <p class="artinya"><strong>Artinya:</strong> "Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya." (HR. Thabrani)</p>
+        </div>
+
+        <div class="hadits-section" id="menyakiti">
+            <h3 class="sub-title">Larangan Menyakiti Sesama</h3>
+            <p>عَنْ عَبْدِ اللَّهِ بْنِ عَمْرٍو رضي الله عنهما قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ</p>
+            <div class="arabic">«الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ»</div>
+            <p class="artinya"><strong>Artinya:</strong> "Seorang muslim adalah orang yang kaum muslimin selamat dari gangguan lisan dan tangannya." (HR. Bukhari dan Muslim)</p>
+        </div>
+
+        <div class="hadits-section" id="salam">
+            <h3 class="sub-title">Menebarkan Salam</h3>
+            <p>عَنْ أَبِي هُرَيْرَةَ رضي الله عنه قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ</p>
+            <div class="arabic">«أَفْشُوا السَّلَامَ بَيْنَكُمْ»</div>
+            <p class="artinya"><strong>Artinya:</strong> "Sebarkanlah salam di antara kalian." (HR. Muslim)</p>
+        </div>
+
+        <div class="hadits-section" id="kesulitan">
+            <h3 class="sub-title">Menghilangkan Kesulitan Orang Lain</h3>
+            <p>عَنْ أَبِي هُرَيْرَةَ رضي الله عنه قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ</p>
+            <div class="arabic">«مَنْ نَفَّسَ عَنْ مُؤْمِنٍ كُرْبَةً مِنْ كُرَبِ الدُّنْيَا نَفَّسَ اللَّهُ عَنْهُ كُرْبَةً مِنْ كُرَبِ يَوْمِ الْقِيَامَةِ»</div>
+            <p class="artinya"><strong>Artinya:</strong> "Barang siapa meringankan kesulitan seorang mukmin di dunia, Allah akan meringankan kesulitannya pada hari kiamat." (HR. Muslim)</p>
+        </div>
+
+        <div class="hadits-section" id="hasad">
+            <h3 class="sub-title">Larangan Hasad</h3>
+            <p>عَنْ أَبِي هُرَيْرَةَ رضي الله عنه قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ</p>
+            <div class="arabic">«لَا تَحَاسَدُوا وَلَا تَبَاغَضُوا»</div>
+            <p class="artinya"><strong>Artinya:</strong> "Janganlah kalian saling dengki dan jangan saling membenci." (HR. Muslim)</p>
+        </div>
+
+        <div class="hadits-section" id="mencintai">
+            <h3 class="sub-title">Mencintai Sesama Muslim</h3>
+            <p>عَنْ أَنَسِ بْنِ مَالِكٍ رضي الله عنه قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ</p>
+            <div class="arabic">«لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ»</div>
+            <p class="artinya"><strong>Artinya:</strong> "Tidak sempurna iman salah seorang di antara kalian sampai ia mencintai saudaranya sebagaimana ia mencintai dirinya sendiri." (HR. Bukhari dan Muslim)</p>
+        </div>
+    </div>
+
+    <!-- DAFTAR PUSTAKA -->
+    <div id="daftar-pustaka-page" style="display:none;">
+        <h2 class="section-title">DAFTAR PUSTAKA</h2>
+        <ul>
+            <li>Sahih al-Bukhari. Al-Bukhari, Muhammad bin Ismail. Al-Jami' al-Shahih (Sahih al-Bukhari). Beirut: Dar Ibn Kathir.</li>
+            <li>Sahih Muslim. Muslim bin al-Hajjaj. Al-Jami' al-Shahih (Sahih Muslim). Beirut: Dar Ihya' al-Turath al-'Arabi.</li>
+            <li>Sunan Abi Dawud. Abu Dawud Sulaiman bin al-Ash'ath. Sunan Abi Dawud. Beirut: Dar al-Kutub al-'Ilmiyyah.</li>
+            <li>Jami' al-Tirmidhi. Al-Tirmidhi, Muhammad bin 'Isa. Al-Jami' al-Kabir (Sunan al-Tirmidhi). Beirut: Dar al-Gharb al-Islami.</li>
+            <li>Sunan Ibn Majah. Ibn Majah, Muhammad bin Yazid al-Qazwini. Sunan Ibn Majah. Beirut: Dar al-Fikr.</li>
+            <li>Musnad Ahmad. Ahmad bin Hanbal. Al-Musnad. Beirut: Mu'assasah al-Risalah.</li>
+            <li>Al-Mu'jam al-Awsat. Al-Tabarani, Sulaiman bin Ahmad. Al-Mu'jam al-Awsat. Kairo: Dar al-Haramain.</li>
+            <li>Fath al-Bari. Ibn Hajar al-'Asqalani. Fath al-Bari bi Syarh Sahih al-Bukhari. Beirut: Dar al-Ma'rifah.</li>
+            <li>Syarh Sahih Muslim. Al-Nawawi, Yahya bin Syaraf. Al-Minhaj fi Syarh Sahih Muslim ibn al-Hajjaj. Beirut: Dar Ihya' al-Turath al-'Arabi.</li>
+            <li>Tuhfat al-Ahwadhi. Al-Mubarakfuri, Muhammad 'Abd al-Rahman. Tuhfat al-Ahwadhi bi Syarh Jami' al-Tirmidhi. Beirut: Dar al-Kutub al-'Ilmiyyah.</li>
+        </ul>
+    </div>
+
+    <!-- TENTANG PENULIS -->
+    <div id="tentang-penulis-page" style="display:none;">
+        <h2 class="section-title">TENTANG PENULIS</h2>
+        <div class="profile-card">
+            <p>Perkenalkan nama saya <strong>Nurhasanah</strong>. Saya berasal dari Tangerang. Saya kuliah di UIN SMH Banten mengambil prodi Ilmu Hadist. Umur saya 18 tahun. Waktu saya SMA, saya sekolah di Pondok Pesantren Albadar 2. Hobi saya adalah menulis. Alhamdulillah saya bisa masuk UIN SMH Banten, saya sangat senang kuliah di UIN SMH Banten.</p>
+            <p>Sekarang selama kuliah saya tinggal di Pondok Salafiyah Riyadhul Awamil di daerah Kabupaten Serang, Banten. Pesantren ini juga memiliki unit di wilayah Kecamatan Curug, Kota Serang. Selama saya di pondok, saya menghafal kitab dan Al-Qur'an, dan di sana juga ada istifalan, muhadoroh, serta tempat penziarahan ke Jawa ke makam Wali Songo (ziarah selama satu minggu).</p>
+            <p>Pondok Pesantren Riyadhul Awamil didirikan pada tahun 1995. Pesantren ini dikenal konsisten memadukan sistem Pendidikan Islam klasik (salafiyah) dengan ilmu pengetahuan umum modern guna menjawab tantangan zaman. Pesantren ini terus berkembang dan selama hampir tiga dekade telah melahirkan ribuan alumni yang berkiprah sebagai ulama, pendidik, dan pemimpin di berbagai daerah. Niat awal didirikannya adalah untuk mencetak generasi muslim yang cerdas secara intelektual, kuat dalam keimanan, dan berakhlak mulia.</p>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
